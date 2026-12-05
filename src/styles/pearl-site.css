@@ -1,0 +1,198 @@
+/* =========================================================
+   PEARL — site bridge
+   Applies the Pearl look (navy / ivory / gold / seafoam, Caslon + Jost)
+   to the existing page components in template.css. Loaded last.
+   ========================================================= */
+
+/* ---------- Layout offsets for the fixed header ---------- */
+main#main-content { padding-top: 84px; }
+.g-hero { padding-top: 0; }
+@media (min-width: 1024px) {
+  .g-hero { min-height: 676px; }
+  .g-hero__photo { top: 0; }
+  .g-hero__grid--solo { grid-template-columns: minmax(0, 1fr); }
+  .g-hero__grid--solo .hero__copy { max-width: 36rem; }
+}
+.hero__price { margin-top: 1rem; font-size: .95rem; color: rgba(250,248,244,.7); }
+.hero__price b { font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--gold-light); }
+@media (max-width: 768px) { .g-pill--desk { display: none; } }
+.g-hero .hcard { scroll-margin-top: 100px; }
+
+/* ---------- Type ---------- */
+body { font-family: var(--sans); background: var(--ivory-50); color: var(--ink); }
+h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -.01em; }
+h1:not(.eyebrow), h2:not(.eyebrow), h3:not(.eyebrow) { font-weight: 400 !important; }
+h1 strong, h2 strong, h3 strong { font-weight: 700; }
+.eyebrow { font-family: var(--sans); font-weight: 500 !important; }
+.section-head h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.08; }
+.section-head p { color: rgba(15,35,64,.65); font-size: 1.05rem; line-height: 1.65; }
+.section--dark .section-head p { color: rgba(245,241,234,.65); }
+.section-head--center .eyebrow { justify-content: center; }
+.section-head--center .eyebrow::before { display: block; }
+.section--dark .eyebrow { color: var(--gold-light); }
+.mark { color: var(--gold-deep); font-style: italic; white-space: normal; }
+.mark svg { display: none; }
+.section--dark .mark, .page-intro .mark { color: var(--gold-light); }
+::selection { background: var(--gold-light); color: var(--ink); }
+
+/* ---------- Sections ---------- */
+.section { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.section--white { background: #fff; }
+.section--dark { background: var(--ink); }
+
+/* ---------- Buttons (template variants mapped onto the Pearl button) ---------- */
+.btn { height: auto; min-height: 52px; white-space: normal; text-align: center; line-height: 1.25; padding-block: .55rem; }
+.btn--accent { background: var(--sage); color: var(--ivory-50); box-shadow: none; }
+.btn--accent:hover { background: var(--sea-deep); }
+.btn--ghost { background: transparent; box-shadow: none; }
+.btn--ghost:hover { box-shadow: none; }
+.btn--light { background: var(--ivory-50); color: var(--ink); }
+.btn--light:hover { background: var(--sea); }
+.btn--outline-light { background: transparent; color: var(--ivory); box-shadow: none; border-color: rgba(245,241,234,.3); }
+.btn--outline-light:hover { background: var(--ivory); color: var(--ink); box-shadow: none; }
+.btn--sm { min-height: 44px; padding-inline: 1.15rem; font-size: .72rem; }
+.btn--gold { background: var(--gold); color: var(--ink); }
+
+/* ---------- Small components ---------- */
+.icon-tile { background: var(--ink); color: var(--gold-light); border-radius: 12px; border: 0; }
+.pill { background: var(--ivory-50); border-color: rgba(196,165,116,.45); color: var(--ink); }
+.pill__dot { background: var(--ink); color: var(--gold-light); }
+.stars { color: var(--gold); }
+.live-dot { background: #3fae86; }
+.photo { border-radius: 18px; }
+
+/* Cards get the softer Pearl shadow and radius */
+.service, .location-card, .region-card, .blog-card { border-radius: 18px; }
+.service:hover { box-shadow: var(--shadow-card); }
+.service h3 { font-size: 1.55rem; }
+.service__arrow { background: var(--ivory); }
+.service:hover .service__arrow { background: var(--ink); color: var(--gold-light); }
+
+/* ---------- Page intro (internal pages without the big hero) ---------- */
+.page-intro {
+  position: relative; overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 6.5rem);
+  background: radial-gradient(60rem 30rem at 85% 0%, rgba(168,213,197,.12), transparent 60%), var(--ink);
+  color: var(--ivory-50); border-bottom: 0;
+}
+.page-intro::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 320 10, 640 70, 960 38 S 1300 14, 1440 30 V70 H0Z' fill='%23D4EBE2'/%3E%3Cpath d='M0 52 C 330 24, 650 78, 970 50 S 1310 28, 1440 42 V70 H0Z' fill='%23FAF8F4'/%3E%3Cpath d='M0 47 C 330 19, 650 73, 970 45 S 1310 23, 1440 37' fill='none' stroke='%23C4A574' stroke-width='2'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+.page-intro .container { position: relative; z-index: 1; }
+.page-intro__title { color: var(--ivory-50); font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1.06; letter-spacing: -.01em; }
+.page-intro__title::after { content: ""; display: block; width: 6rem; height: 2px; margin-top: 1.5rem; background: var(--gold); }
+.page-intro__lead { color: rgba(250,248,244,.72); }
+.page-intro .eyebrow { color: var(--gold-light); }
+.page-intro .pill { background: rgba(168,213,197,.08); border-color: rgba(168,213,197,.35); color: rgba(250,248,244,.85); }
+.page-intro .pill__dot { background: transparent; color: var(--sea); }
+.page-intro a:not(.btn) { color: var(--sea); }
+
+/* ---------- Header extras ---------- */
+.g-mega--right { left: auto; right: 0; transform: translate(0, 10px); }
+.g-nav li:hover .g-mega--right, .g-nav li:focus-within .g-mega--right { transform: none; }
+.mega__item--area { position: relative; padding-right: 3.5rem; }
+.mega__tag { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .68rem; font-weight: 600; letter-spacing: .06em; padding: .15rem .45rem; border-radius: 6px; background: rgba(15,35,64,.06); color: rgba(15,35,64,.6); }
+.mega__tag--hub, .mega__ic--hub { background: var(--gold); color: var(--ink); }
+.g-drawer { z-index: 10000; }
+.g-drawer__group { border-bottom: 1px solid rgba(245,241,234,.1); }
+.g-drawer__group summary { display: flex; align-items: center; justify-content: space-between; padding: .9rem 0; font-family: var(--display); font-size: 1.6rem; list-style: none; cursor: pointer; }
+.g-drawer__group summary::-webkit-details-marker { display: none; }
+.g-drawer__group summary svg { width: 20px; height: 20px; color: var(--gold-light); transition: transform .3s var(--ease); }
+.g-drawer__group[open] summary svg { transform: rotate(180deg); }
+.g-drawer__group[open] { padding-bottom: .75rem; }
+.g-drawer nav a.sub em { font-style: normal; font-size: .7rem; letter-spacing: .08em; color: var(--gold-light); margin-left: .35rem; }
+.g-drawer nav a.sub--all { color: var(--sea); }
+.g-drawer__note { margin-top: 1.25rem; text-align: center; font-size: .8rem; color: rgba(245,241,234,.55); }
+
+/* ---------- Footer extras ---------- */
+@media (min-width: 1024px) { .ftr__grid--5 { grid-template-columns: 3.2fr 1.7fr 2fr 1.7fr 3.2fr; gap: 2.5rem; } }
+.ftr__badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.ftr__badges span { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .75rem; border-radius: 999px; border: 1px solid rgba(250,248,244,.15); font-size: .78rem; color: rgba(250,248,244,.75); }
+.ftr__badges svg { width: 14px; height: 14px; color: var(--sea); }
+.ftr__contact li small { display: block; font-size: .78rem; color: rgba(250,248,244,.5); }
+.ftr__news { display: flex; gap: .5rem; margin-top: 1.25rem; }
+.ftr__news input { flex: 1; min-width: 0; padding: .7rem .9rem; border-radius: 6px; border: 1px solid rgba(250,248,244,.15); background: rgba(250,248,244,.06); color: var(--ivory); outline: none; }
+.ftr__news input::placeholder { color: rgba(250,248,244,.45); }
+.ftr__news input:focus { border-color: var(--sea); }
+.ftr__contact .ftr__news .btn { margin-top: 0; width: auto; min-height: 44px; padding: 0 1.1rem; }
+
+/* ---------- Mobile sticky bar ---------- */
+@media (max-width: 900px) {
+  .mobile-bar { background: rgba(11,27,51,.94); border: 1px solid rgba(196,165,116,.25); }
+  .ftr { padding-bottom: 72px; }
+}
+
+/* ---------- Long-form content rhythm (service / area articles) ---------- */
+article.container :is(h2, h3) + p { margin-top: .75rem; }
+article.container p + p { margin-top: .85rem; }
+article.container p + :is(h2, h3) { margin-top: 2rem; }
+
+/* ---------- Blog post & legal page headers: full-width navy band ---------- */
+.post-head {
+  position: relative; margin-top: -2rem;
+  margin-inline: calc(50% - 50vw); padding: 3rem calc(50vw - 50%) 5rem;
+  background: radial-gradient(50rem 24rem at 85% 0%, rgba(168,213,197,.12), transparent 60%), var(--ink);
+  color: var(--ivory-50);
+}
+@media (min-width: 640px) { .post-head--legal { margin-top: -3rem; } }
+.post-head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 320 10, 640 70, 960 38 S 1300 14, 1440 30 V70 H0Z' fill='%23D4EBE2'/%3E%3Cpath d='M0 52 C 330 24, 650 78, 970 50 S 1310 28, 1440 42 V70 H0Z' fill='%23FAF8F4'/%3E%3Cpath d='M0 47 C 330 19, 650 73, 970 45 S 1310 23, 1440 37' fill='none' stroke='%23C4A574' stroke-width='2'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+.post-head h1 { color: var(--ivory-50) !important; line-height: 1.08; }
+.post-head p, .post-head span, .post-head time, .post-head div { color: rgba(250,248,244,.72); }
+.post-head strong { color: var(--ivory-50); }
+.post-head > div:first-child, .post-head .text-royal { color: var(--gold-light) !important; }
+.post-head a { color: var(--sea) !important; border: 1px solid rgba(168,213,197,.35); background: rgba(168,213,197,.08); }
+.post-head [class*="border-y"] { border-color: rgba(250,248,244,.15) !important; }
+.post-head svg { color: var(--gold-light); }
+/* Breadcrumb links */
+nav[aria-label="Breadcrumb"] a:hover { color: var(--gold-deep); }
+
+/* ---------- Hero photo tag + floating chips (carried over from the previous hero) ---------- */
+.hero__tag { position: absolute; z-index: 3; right: 1.25rem; bottom: 1.25rem; display: inline-flex; align-items: center; gap: .55rem; padding: .5rem 1rem; border-radius: 999px; background: rgba(11,27,51,.78); border: 1px solid rgba(250,248,244,.18); color: var(--ivory-50); font-size: .8rem; backdrop-filter: blur(8px); }
+@media (min-width: 1024px) { .hero__tag { top: 1.5rem; bottom: auto; right: 1.5rem; } }
+.hcard-wrap { position: relative; }
+.hero-chip { position: absolute; z-index: 4; display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem; border-radius: 14px; background: rgba(250,248,244,.96); color: var(--ink); box-shadow: var(--shadow-soft); animation: bob 6s ease-in-out infinite; }
+.hero-chip b { display: block; font-size: .88rem; font-weight: 600; line-height: 1.2; }
+.hero-chip small { display: block; font-size: .74rem; color: rgba(15,35,64,.6); }
+.hero-chip__ic { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 10px; background: var(--ink); color: var(--gold-light); flex-shrink: 0; }
+.hero-chip__ic svg { width: 1.1rem; height: 1.1rem; }
+.hero-chip__ic--ok { background: var(--sea-light); color: var(--sea-deep); }
+.hero-chip--a { top: -1.4rem; right: 1rem; }
+.hero-chip--b { display: none; left: -2.5rem; bottom: -1.9rem; animation-delay: -3s; }
+@media (min-width: 1280px) { .hero-chip--b { display: flex; } }
+.hcard-wrap .hcard { animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) { .hero-chip { animation: none; } }
+
+/* ---------- Homepage: restored content blocks ---------- */
+.card--feature .card__tag { position: absolute; left: 2rem; top: 2rem; z-index: 2; padding: .35rem .8rem; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.card__list { margin-top: 1.1rem; display: grid; gap: .5rem; font-size: .92rem; color: rgba(245,241,234,.85); }
+.card__list li { display: flex; align-items: center; gap: .55rem; }
+.card__list svg { width: 16px; height: 16px; color: var(--sea); flex-shrink: 0; }
+.card--feature .price b, .price-s b { font-family: var(--display); font-weight: 400; font-size: 1.25em; }
+.card__area { display: inline-flex; align-items: center; gap: .45rem; color: rgba(245,241,234,.75); }
+.card--wide .b { display: flex; flex-direction: column; }
+.spec--cards { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: 1.5rem; }
+@media (min-width: 640px) { .spec--cards { grid-template-columns: 1fr 1fr; } }
+.spec--cards a { border-radius: 12px; padding: .7rem .9rem; align-items: flex-start; }
+.spec--cards a svg { margin-top: .2rem; }
+.spec--cards b { display: block; font-weight: 500; color: var(--ivory-50); font-size: .9rem; }
+.spec--cards small { display: block; font-size: .78rem; color: rgba(245,241,234,.6); }
+@media (min-width: 1024px) { .why__stats { grid-template-columns: repeat(3, 1fr); } }
+.why__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 3rem; }
+.pricing__sub { max-width: 40rem; margin: 0 auto 3rem; text-align: center; }
+.pricing__sub .eyebrow { justify-content: center; }
+.pricing__sub h3 { margin-top: .75rem; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.pricing__sub p:last-child { margin-top: .6rem; color: rgba(15,35,64,.6); }
+.pc-check { display: flex; gap: .5rem; margin-top: 1.75rem; max-width: 30rem; }
+.pc-check .f-input { padding-right: 1rem; }
+.pc-check .btn { flex-shrink: 0; min-height: 48px; }
+.pc-check__result { margin-top: .6rem; font-size: .9rem; min-height: 1.2em; }
+.area-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(15,35,64,.08); }
+.area-chips a { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: 999px; border: 1px solid rgba(15,35,64,.12); background: #fff; font-size: .85rem; transition: all .3s; }
+.area-chips a:hover { border-color: var(--gold); background: var(--ivory); }
+.area-chips svg { width: 14px; height: 14px; color: var(--sea-deep); }
+.area-chips .area-chips__all { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.area-chips .area-chips__all svg { color: var(--gold-light); }

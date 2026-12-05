@@ -127,7 +127,7 @@ const accessKey = import.meta.env.WEB3FORMS_ACCESS_KEY || 'YOUR_ACCESS_KEY_HERE'
         const result = await response.json();
 
         if (response.status === 200 && result.success) {
-          statusBox.style.background = '#e9f8f0';
+          statusBox.style.background = '#E4F1EC';
           statusBox.style.color = 'var(--mint)';
           statusBox.textContent = 'Thank you! Your enquiry has been received. Redirecting...';
           setTimeout(() => {

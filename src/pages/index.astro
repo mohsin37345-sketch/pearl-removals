@@ -1,22 +1,17 @@
 ---
 import BaseLayout from 'theme/layouts/BaseLayout.astro';
 import Hero from 'theme/components/Hero.astro';
-import TrustStrip from 'theme/components/TrustStrip.astro';
-import ServiceGrid from 'theme/components/ServiceGrid.astro';
-import StatsPanel from 'theme/components/StatsPanel.astro';
-import FleetShowcase from 'theme/components/FleetShowcase.astro';
-import HowItWorks from 'theme/components/HowItWorks.astro';
-import WhyChooseUs from 'theme/components/WhyChooseUs.astro';
-import PricingTable from 'theme/components/PricingTable.astro';
 import ComparisonTable from 'theme/components/ComparisonTable.astro';
-import AreaCoverageMap from 'theme/components/AreaCoverageMap.astro';
 import Testimonials from 'theme/components/Testimonials.astro';
-import FAQ from 'theme/components/FAQ.astro';
+import TrustStrip from 'theme/components/TrustStrip.astro';
 import FeaturedPosts from 'theme/components/FeaturedPosts.astro';
-import QuoteFormSection from 'theme/components/QuoteFormSection.astro';
-import CTABand from 'theme/components/CTABand.astro';
 import globalFaqs from 'src/data/faqs.json';
 import { getCollection } from 'astro:content';
+import { siteConfig } from 'src/data/site';
+import { servicesRegistry } from 'src/data/services';
+import { areasRegistry, regionsRegistry } from 'src/data/areas';
+import faqs from 'src/data/faqs.json';
+import { svg, mark, img, svcIcon } from 'theme/utils/pearlUi';
 
 let posts: any[] = [];
 try {
@@ -31,6 +26,79 @@ try {
 } catch {
   verifiedReviews = [];
 }
+
+/* ── London content ── */
+const phone = siteConfig.phone;
+const tel = `tel:${siteConfig.phoneE164}`;
+const wa = `https://wa.me/${siteConfig.whatsAppE164.replace('+', '')}`;
+const core = servicesRegistry.filter((s) => s.enabled && s.tier === 'core').sort((a, b) => a.order - b.order);
+const specialist = servicesRegistry.filter((s) => s.enabled && s.tier === 'specialist').sort((a, b) => a.order - b.order);
+const svcImg: Record<string, [string, string]> = {
+  'house-removals': ['room-boxes.jpg', 'Packed Pearl Removals boxes in a bright new home'],
+  'flat-removals': ['luton-van.jpg', 'Pearl Removals Luton van outside a period townhouse'],
+  'man-and-van': ['luton-van-rear.jpg', 'Rear doors of a Pearl Removals van'],
+  'office-removals': ['panel-van.jpg', 'Pearl Removals van outside a modern office'],
+  'packing-services': ['packing-box.jpg', 'Box sealed with Pearl Removals branded tape'],
+  storage: ['brand-kit.jpg', 'Pearl Removals blankets, covers and packaging'],
+};
+const variants = ['feature', 'split', 'split', 'arch', 'arch', 'arch'] as const;
+const svcHref = (slug: string) => `/removals/${slug}/`;
+/* Service cards — same titles, descriptions and prices as the previous homepage */
+const cards = [
+  { slug: 'house-removals', title: 'House Removals', desc: 'From studio flats to five-bed family homes. We protect floors, wrap furniture, dismantle beds and reassemble everything at your new place.', price: '£299', tag: 'Most booked', features: ['Quilted furniture wrapping & floor runners', 'Full dismantling & precision reassembly', 'Dedicated Luton vans & 2–4 movers'] },
+  { slug: 'flat-removals', title: 'Flat Removals', desc: 'Mansion blocks, tight Victorian staircases, lift bookings and building porter liaison across London.', price: '£199' },
+  { slug: 'office-removals', title: 'Office Moves', desc: 'Evening & weekend relocations so your business operates with zero operational downtime.', price: '£499' },
+  { slug: 'packing-services', title: 'Packing Service', desc: 'Heavy-duty boxes, quilted wraps, wardrobe cartons and careful room-by-room packing.', price: '£149' },
+  { slug: 'storage', title: 'Secure Storage', desc: 'Clean, dry, alarmed and 24/7 CCTV-monitored container storage by the week or month.', price: '£25/wk' },
+  { slug: 'man-and-van', title: 'Man & Van', desc: 'Fast, reliable transport for single items, student moves and small apartment loads.', price: '£45/hr' },
+];
+const specialistCards = [
+  { title: 'Piano Removals', desc: 'Uprights & baby grands', slug: 'piano-removals' },
+  { title: 'Fine Art & Antiques', desc: 'Custom crating & white glove', slug: 'fine-art-and-antiques-removals' },
+  { title: 'Furniture Assembly', desc: 'Flat-pack & heavy items', slug: 'furniture-removals' },
+  { title: 'Long Distance', desc: 'London to UK-wide routes', slug: 'long-distance-removals' },
+  { title: 'Student Removals', desc: 'Term moves & storage', slug: 'student-removals' },
+  { title: 'Same-Day Urgency', desc: 'Emergency relocations', slug: 'same-day-removals' },
+];
+const areaChips = [
+  ['Cricklewood (Hub NW2)', 'cricklewood'], ['Hampstead (NW3)', 'hampstead'], ['Belsize Park (NW3)', 'belsize-park'],
+  ['West Hampstead (NW6)', 'west-hampstead'], ['Kilburn (NW6)', 'kilburn'], ['Hendon (NW4)', 'hendon'],
+  ['Golders Green (NW11)', 'golders-green'], ['Mill Hill (NW7)', 'mill-hill'], ["St John's Wood (NW8)", 'st-johns-wood'],
+  ['Maida Vale (W9)', 'maida-vale'], ['Harrow (HA1)', 'harrow'], ['Wembley (HA9)', 'wembley'],
+  ['Barnet (EN5)', 'barnet'], ['Ealing (W5)', 'ealing'], ['Chiswick (W4)', 'chiswick'],
+  ['Kensington (W8)', 'kensington'], ['Chelsea (SW3)', 'chelsea'], ['Camden Town (NW1)', 'camden-town'],
+  ['Highgate (N6)', 'highgate'], ['Muswell Hill (N10)', 'muswell-hill'], ['Edgware (HA8)', 'edgware-and-burnt-oak'],
+  ['Stanmore (HA7)', 'stanmore'], ['Pinner (HA5)', 'pinner'], ['Finchley (N3)', 'finchley'],
+];
+
+const steps = [
+  { icon: 'clipboard', title: 'Free Survey & Fixed Quote', text: 'Fill in our 60-second form or book a quick WhatsApp video survey. You get a guaranteed fixed price in writing.' },
+  { icon: 'truck', title: 'CPZ & Parking Guidance', text: 'We guide you on parking bay suspensions across Camden, Brent, Barnet & Westminster to ensure seamless van access.' },
+  { icon: 'box', title: 'Quilted Protection & Loading', text: 'Our uniformed team protects floors, wraps furniture in padded blankets, and loads with £50k transit cover.' },
+  { icon: 'key', title: 'Key Handover & Settle In', text: 'We accommodate property chain key delays, place boxes into their respective rooms, and reassemble your beds.' },
+];
+const why = [
+  { icon: 'pound', title: 'Fixed, honest pricing', text: 'The price we quote is the price you pay. Clear written quotations with no hidden surprises, fuel charges or unpredictable weekend surcharges.' },
+  { icon: 'shield', title: 'Fully insured', text: `Goods-in-transit and public liability cover. Comprehensive ${siteConfig.insurance.goodsInTransit} Goods in Transit and ${siteConfig.insurance.publicLiability} Public Liability insurance included.` },
+  { icon: 'users', title: 'Trained, vetted crew', text: 'Uniformed, DBS-checked and respectful. The people who quote your move are the people who turn up on the day.' },
+  { icon: 'clock', title: '7-day availability', text: 'Evenings, weekends & last-minute moves. We work Mon–Sun, 07:00–20:00.' },
+  { icon: 'pin', title: 'Local NW London knowledge', text: 'Expertise in Camden, Brent & Barnet CPZs, parking suspensions, red routes and steep mansion block stairs.' },
+  { icon: 'box', title: 'Careful & considerate movers', text: 'Padded transit blankets, sofa covers, mattress protectors and door jamb guards standard on every move.' },
+];
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const plans = [
+  { name: 'Man & Van', price: '£45', unit: '/hour', desc: 'Single items, students and small flat moves.', features: ['1–2 movers + Luton van', 'Padded transit blankets & straps', '2-hour transparent minimum', 'Goods in transit cover included'], cta: 'Book Man & Van' },
+  { name: 'Flat / House Move', price: '£299', unit: 'from', desc: '1–3 bedroom homes, fully managed relocation.', features: ['2–3 movers + 3.5t Luton box van', 'Full furniture wrapping & floor protection', 'Dismantling & reassembly included', 'Written fixed-price guarantee'], cta: 'Get my fixed price', pop: true },
+  { name: 'Full Pack & Move', price: '£699', unit: 'from', desc: 'Larger homes with complete packing service.', features: ['Everything in House Move', 'All boxes, bubble wrap & tape included', 'Professional packing the day prior', 'Wardrobe boxes for hanging clothes'], cta: 'Book Full Service' },
+];
+const regions = regionsRegistry
+  .map((r) => {
+    const list = areasRegistry.filter((a) => a.region === r.slug);
+    const pcs = [...new Set(list.flatMap((a: any) => a.postcodes ?? []))].slice(0, 8);
+    return { ...r, areas: list.slice(0, 10), total: list.length, pcs };
+  })
+  .filter((r) => r.areas.length);
+const shownFaqs = (faqs as any[]).filter((f) => f.display !== false);
 ---
 
 <BaseLayout
@@ -41,7 +109,7 @@ try {
   faqs={globalFaqs}
   verifiedReviews={verifiedReviews}
 >
-  <!-- 1. Hero with quote form & North West London keywords -->
+  <!-- 1. Hero with call-back form & North West London keywords -->
   <Hero
     title="House Removals in North West London"
     highlightText="North West London"
@@ -55,109 +123,439 @@ try {
     ]}
     defaultFromPostcode="NW2"
     hasVerifiedReviews={verifiedReviews.length > 0}
+    anchorId="callback"
   />
 
-  <!-- 2. Trust strip -->
+  <!-- Trust strip (as on the previous homepage) -->
   <TrustStrip />
 
-  <!-- 3. Local Hub Welcome & Dispatch Overview -->
-  <section class="section section--white" style="padding-block: 56px;">
-    <div class="container">
-      <div style="background: var(--pearl); border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(28px, 5vw, 44px); display: flex; flex-direction: column; lg:flex-row; justify-content: space-between; align-items: center; gap: 32px;">
-        <div style="max-width: 700px;">
-          <span class="eyebrow" style="margin-bottom: 8px;">Welcome to Pearl Removals</span>
-          <h2 style="font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; color: var(--ink); margin-bottom: 14px; line-height: 1.2;">
-            North West London's Dedicated Moving Specialists
-          </h2>
-          <p style="font-size: 15.5px; color: var(--muted); line-height: 1.7; margin: 0 0 20px;">
-            Operating directly from our transport hub in <strong>Cricklewood, London NW2</strong>, Pearl Removals delivers white-glove house relocations, flat moves, and commercial transport across <strong>Camden, Brent, Barnet, Westminster</strong>, and the wider capital. Every move is handled by our polite, experienced crew with dedicated Luton box vans and <strong>£50,000 Goods in Transit insurance</strong>.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="/about-us/" class="btn btn--ghost btn--sm">About our Cricklewood crew <svg class="arrow"><use href="#i-arrow"/></svg></a>
-            <a href="/how-it-works/" class="btn btn--ghost btn--sm">How our moves work</a>
+  <!-- ═════════ ABOUT / WELCOME ═════════ -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <div class="about__media rv">
+        <div class="about__frame" aria-hidden="true"></div>
+        <div class="about__img"><img src={img('brand-kit.jpg')} alt="Pearl Removals uniforms, blankets, stationery and packaging" loading="lazy" data-parallax /></div>
+        <div class="about__badge">
+          <span class="about__badge-ic"><Fragment set:html={svg('shield')} /></span>
+          <span><small>Damage-free guarantee</small><b>Or we make it right</b></span>
+        </div>
+        <div class="seal" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 200 200" data-spin>
+            <defs><path id="seal-path" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
+            <circle cx="100" cy="100" r="96" fill="#0F2340" />
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#C4A574" stroke-opacity=".6" />
+            <text fill="#E2CFA8" font-size="12.5" font-family="Cinzel, serif"><textPath href="#seal-path" textLength="452" lengthAdjust="spacing">PEARL REMOVALS · CRICKLEWOOD · NW LONDON ·</textPath></text>
+          </svg>
+          <span class="seal__mark"><Fragment set:html={mark()} /></span>
+        </div>
+      </div>
+      <div class="about__copy">
+        <p class="eyebrow rv">Welcome to Pearl Removals</p>
+        <h2 id="about-title" class="h-section rv" style="--d:.05s">North West London's <span class="gold-word">Dedicated</span> Moving Specialists</h2>
+        <p class="about__body rv" style="--d:.1s">Operating directly from our transport hub in <strong>Cricklewood, London NW2</strong>, Pearl Removals delivers white-glove house relocations, flat moves, and commercial transport across <strong>Camden, Brent, Barnet, Westminster</strong>, and the wider capital. Every move is handled by our polite, experienced crew with dedicated Luton box vans and <strong>£50,000 Goods in Transit insurance</strong>.</p>
+        <div class="dispatch rv" style="--d:.15s">
+          <span class="dispatch__ic"><Fragment set:html={svg('pin')} /></span>
+          <div>
+            <b>Rapid London Dispatch</b>
+            <p>Cricklewood NW2 &amp; All London. Need an accurate price for your upcoming move? Get a fixed-price itemised quote in under 60 seconds with no obligation.</p>
+            <a href="#quote">Get an instant quote <Fragment set:html={svg('arrow')} /></a>
           </div>
         </div>
+        <div class="about__ctas rv" style="--d:.2s">
+          <a href="/about-us/" class="btn btn--ink">About our Cricklewood crew <Fragment set:html={svg('arrow')} /></a>
+          <a href="/how-it-works/" class="btn btn--ghost">How our moves work</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div style="background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-sm); width: 100%; max-width: 360px;">
-          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-            <span class="icon-tile" style="width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);">
-              <svg><use href="#i-pin"/></svg>
-            </span>
-            <div>
-              <strong style="display: block; font-size: 16px; color: var(--ink);">Rapid London Dispatch</strong>
-              <span style="font-size: 13px; color: var(--muted);">Cricklewood NW2 &amp; All London</span>
+  <!-- ═════════ SERVICES (bento) ═════════ -->
+  <section class="section svc" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="svc__head">
+        <div class="rv" style="max-width:48rem">
+          <p class="eyebrow">Our services</p>
+          <h2 id="services-title" class="h-section">Every kind of move, <span class="gold-word">handled by one team.</span></h2>
+          <p class="intro">From studio flats in Kilburn to family homes in Hampstead and office relocations across Westminster — fully insured, fixed-price services from our Cricklewood depot.</p>
+        </div>
+        <a href="/removals/" class="btn btn--ghost rv" style="--d:.1s;align-self:flex-start">View all services →</a>
+      </div>
+
+      <ul class="bento">
+        {cards.map((s, i) => {
+          const v = variants[i] ?? 'arch';
+          const num = String(i + 1).padStart(2, '0');
+          const [src, alt] = svcImg[s.slug] ?? ['room-boxes.jpg', s.title];
+          const ic = svcIcon[s.slug] ?? 'box';
+          return (
+            <li class={`b-${v} rv`} style={`--d:${(i % 3) * 0.08}s`}>
+              {v === 'feature' && (
+                <a href={svcHref(s.slug)} class="card card--feature">
+                  <img src={img(src)} alt={alt} loading="lazy" />
+                  <span class="num">{num}</span>
+                  <span class="card__tag">{s.tag}</span>
+                  <div>
+                    <span class="ic-box"><Fragment set:html={svg(ic)} /></span>
+                    <h3>{s.title}</h3>
+                    <p>{s.desc}</p>
+                    {s.features && <ul class="card__list">{s.features.map((f) => <li><Fragment set:html={svg('checkCircle')} />{f}</li>)}</ul>}
+                    <p class="price">From <b>{s.price}</b> · <span class="card__area"><span class="live"></span>NW London &amp; Greater London</span></p>
+                    <span class="more more--light">Explore house removals <i><Fragment set:html={svg('arrowUR')} /></i></span>
+                  </div>
+                </a>
+              )}
+              {v === 'split' && (
+                <a href={svcHref(s.slug)} class="card card--split">
+                  <div class="m"><img src={img(src)} alt={alt} loading="lazy" /></div>
+                  <div class="b">
+                    <div class="row"><span class="ic-box"><Fragment set:html={svg(ic)} /></span><span class="num">{num}</span></div>
+                    <h3 class="t">{s.title}</h3>
+                    <p class="d">{s.desc}</p>
+                    <p class="price-s">From <b>{s.price}</b></p>
+                    <span class="more">Learn more <i><Fragment set:html={svg('arrowUR')} /></i></span>
+                  </div>
+                </a>
+              )}
+              {v === 'arch' && (
+                <a href={svcHref(s.slug)} class="card card--arch">
+                  <div class="m"><img src={img(src)} alt={alt} loading="lazy" /><span class="ic-box"><Fragment set:html={svg(ic)} /></span></div>
+                  <div class="b">
+                    <h3 class="t">{s.title}</h3>
+                    <p class="d">{s.desc}</p>
+                    <p class="price-s">From <b>{s.price}</b></p>
+                    <span class="more">Learn more <i><Fragment set:html={svg('arrowUR')} /></i></span>
+                  </div>
+                </a>
+              )}
+            </li>
+          );
+        })}
+        <li class="b-wide rv">
+          <div class="card card--wide">
+            <div class="b">
+              <span style="display:flex;align-items:center;gap:1rem"><span class="ic-box"><Fragment set:html={svg('award')} /></span><span class="num" style="font-size:.875rem;color:var(--gold-light)">Specialist Moving Solutions</span></span>
+              <h3>Need something specialised moved?</h3>
+              <div class="spec spec--cards">
+                {specialistCards.map((s) => <a href={svcHref(s.slug)}><Fragment set:html={svg(svcIcon[s.slug] ?? 'check')} /><span><b>{s.title}</b><small>{s.desc}</small></span></a>)}
+              </div>
+              <a href="/removals/" class="btn btn--gold" style="margin-top:1.75rem;align-self:flex-start">View all 12 services <Fragment set:html={svg('arrow')} /></a>
             </div>
+            <div class="m"><img src={img('business-cards.jpg')} alt="Pearl Removals moving consultant's business cards" loading="lazy" /></div>
           </div>
-          <p style="font-size: 13.5px; color: var(--muted); margin: 0 0 16px; line-height: 1.5;">
-            Need an accurate price for your upcoming move? Get a fixed-price itemised quote in under 60 seconds with no obligation.
-          </p>
-          <a href="/get-a-quote/" class="btn btn--accent btn--block btn--sm">
-            Get an instant quote <svg class="arrow"><use href="#i-arrow"/></svg>
-          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ HOW IT WORKS (scroll-driven van) ═════════ -->
+  <section class="section proc" id="how-it-works" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="head--center rv">
+        <p class="eyebrow">How it works</p>
+        <h2 id="process-title" class="h-section">Booked in minutes. <span class="gold-word">Moved without the stress.</span></h2>
+        <p class="intro">A calm, structured 4-step moving process designed specifically for London property moves.</p>
+      </div>
+      <div class="route" id="route">
+        <div class="route__line" aria-hidden="true">
+          <span class="base"></span><span class="dash"></span><span class="fill"></span>
+          <div class="route__van">
+            <svg viewBox="0 0 80 42">
+              <ellipse cx="40" cy="41" rx="34" ry="1.6" fill="#0F2340" fill-opacity=".15" />
+              <rect x="2" y="4" width="50" height="29" rx="3.5" fill="#FAF8F4" stroke="#0F2340" stroke-opacity=".15" />
+              <path d="M2 21c12-5 26 3 50-3v11.5a3.5 3.5 0 0 1-3.5 3.5h-43A3.5 3.5 0 0 1 2 29.5Z" fill="#0F2340" />
+              <path d="M2 19c12-5 26 3 50-3v2.6c-24 6-38-2-50 3Z" fill="#A8D5C5" />
+              <path d="M2 21c12-5 26 3 50-3" fill="none" stroke="#C4A574" stroke-width=".9" />
+              <circle cx="15" cy="11.5" r="4.2" fill="#EFE9DF" stroke="#C4A574" stroke-width=".6" />
+              <circle cx="13.8" cy="10.3" r="1.3" fill="#fff" />
+              <rect x="22" y="9.5" width="18" height="1.8" rx=".9" fill="#0F2340" />
+              <rect x="22" y="13" width="12" height="1.2" rx=".6" fill="#0F2340" fill-opacity=".55" />
+              <path d="M52 12h13a3.5 3.5 0 0 1 2.9 1.5l7.6 10.6V33H52Z" fill="#FAF8F4" stroke="#0F2340" stroke-opacity=".15" />
+              <path d="M56 15.5h8.6l5.6 8H56Z" fill="#1B3458" />
+              <rect x="52" y="27" width="23.5" height="6" fill="#0F2340" />
+              <rect x="72" y="24.5" width="3.5" height="2.4" rx=".8" fill="#FFF4D6" />
+              <circle cx="16" cy="34" r="6" fill="#0F2340" stroke="#FAF8F4" stroke-width="1.6" />
+              <circle cx="62" cy="34" r="6" fill="#0F2340" stroke="#FAF8F4" stroke-width="1.6" />
+              <circle cx="16" cy="34" r="1.6" fill="#C4A574" /><circle cx="62" cy="34" r="1.6" fill="#C4A574" />
+            </svg>
+          </div>
         </div>
+        <div class="route__vline" aria-hidden="true"></div>
+        <ol class="g-steps">
+          {steps.map((s, i) => (
+            <li class="g-step rv" style={`--d:${i * 0.1}s`} data-step={i}>
+              <span class="step__dot">
+                <Fragment set:html={svg(s.icon)} />
+                <span class="step__tick"><Fragment set:html={svg('check')} /></span>
+              </span>
+              <div class="step__txt">
+                <span>Step {String(i + 1).padStart(2, '0')}</span>
+                <h3>{`${i + 1}. ${s.title}`}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="proc__ctas rv">
+        <a href="#quote" class="btn btn--ink">Get your free quote <Fragment set:html={svg('arrow')} /></a>
+        <a href="/how-it-works/" class="btn btn--ghost">Explore full moving day protocol</a>
       </div>
     </div>
   </section>
 
-  <!-- 4. Services -->
-  <ServiceGrid showSpecialistRow={true} />
-
-  <!-- 5. Stats -->
-  <StatsPanel />
-
-  <!-- 6. Fleet & Capabilities Showcase -->
-  <FleetShowcase />
-
-  <!-- 7. How it works -->
-  <HowItWorks />
-
-  <!-- 7. Why choose us -->
-  <WhyChooseUs />
-
-  <!-- 8. Pricing & Comparison Table -->
-  <section class="section section--white" id="pricing" aria-labelledby="pricing-preview-heading">
-    <div class="container">
-      <div class="section-head section-head--center reveal">
-        <span class="eyebrow">Honest, Clear Rates</span>
-        <h2 id="pricing-preview-heading">Transparent Pricing With No Hidden Fees</h2>
-        <p>Every quote from Pearl Removals is fully itemised in writing before moving day, backed by our fixed price guarantee.</p>
+  <!-- ═════════ WHY CHOOSE US (navy) ═════════ -->
+  <section class="section why on-dark" id="why-us" aria-labelledby="why-title">
+    <div class="why__grid-bg" aria-hidden="true"></div>
+    <div class="why__glow" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div class="head--center rv">
+        <p class="eyebrow eyebrow--light">Why Pearl Removals</p>
+        <h2 id="why-title" class="h-section">Your belongings, <span class="gold-word">treated like our own.</span></h2>
+        <p class="intro">We're a local, family-run team — not a call centre. The people who quote your move are the people who turn up on the day.</p>
       </div>
-
-      <!-- Pricing Table Component -->
-      <PricingTable />
-
-      <!-- Competitor Comparison Section -->
-      <div style="margin-top: 56px;">
-        <div class="section-head section-head--center reveal" style="margin-bottom: 24px;">
-          <span class="eyebrow">The Professional Standard</span>
-          <h3 style="font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: var(--ink);">
-            How Pearl Removals Compares
-          </h3>
-          <p style="font-size: 15px; color: var(--muted);">
-            Why homeowners across North West London trust our dedicated removals crew over casual van drivers.
-          </p>
-        </div>
-
-        <ComparisonTable />
+      <ul class="why__cards">
+        {why.map((w, i) => (
+          <li class="wcard rv" style={`--d:${(i % 3) * 0.1}s`}>
+            <div class="row"><span class="wcard__ic"><Fragment set:html={svg(w.icon)} /></span><span class="roman" aria-hidden="true">{roman[i]}</span></div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="why__stats">
+        {[['10+', 'years moving North West London families'], ['2,400+', 'Moves completed'], ['4.9★', 'Average rating'], ['98%', 'On-time arrival'], ['£0', 'Hidden fees. Ever.'], ['100%', 'Strapped & Blanket Protected']].map(([n, l], i) => (
+          <div class="g-stat rv" style={`--d:${i * 0.08}s`}><b>{n}</b><span>{l}</span></div>
+        ))}
+      </div>
+      <div class="why__ctas rv">
+        <a href="/get-a-quote/" class="btn btn--sea">Get a free quote <Fragment set:html={svg('arrow')} /></a>
+        <a href="/reviews/" class="btn btn--ghost-light">Read customer reviews</a>
       </div>
     </div>
   </section>
 
-  <!-- 9. Areas we cover -->
-  <AreaCoverageMap />
+  <!-- ═════════ FLEET ═════════ -->
+  <section class="section fleet" id="fleet" aria-labelledby="fleet-title">
+    <div class="wrap">
+      <div class="rv" style="max-width:48rem">
+        <p class="eyebrow">Equipment &amp; Capabilities</p>
+        <h2 id="fleet-title" class="h-section">Real Moves. Real Fleet. <span class="gold-word">Dedicated Crews.</span></h2>
+        <p class="intro">We don't broker your move or dispatch unvetted freelancers. Operating from our Cricklewood NW2 depot, our purpose-equipped Luton box vans, tail-lift trucks, and secure storage hubs handle every relocation with white-glove diligence.</p>
+      </div>
+      <div class="fleet__grid">
+        <a href="/removals/office-removals/" class="fcard rv">
+          <div class="fcard__m"><img src={img('panel-van.jpg')} alt="Pearl Removals van outside a modern office building" loading="lazy" /><span class="fcard__tag">500kg Hydraulic Tail-Lift</span></div>
+          <div class="fcard__b">
+            <small>Commercial &amp; office logistics</small>
+            <h3>Specialist Equipment &amp; Tail-Lift Transport</h3>
+            <p>Heavy flight cases, IT server cabinets, commercial showroom displays, and bulky office furniture loaded effortlessly using hydraulic tail-lifts and non-slip safety ramps.</p>
+            <div class="ticks">{['Heavy Equipment Ready', 'DBS-Checked Movers', '£50k GIT Cover'].map((t) => <span><Fragment set:html={svg('check')} />{t}</span>)}</div>
+            <span class="more">Explore office moves <i><Fragment set:html={svg('arrowUR')} /></i></span>
+          </div>
+        </a>
+        <a href="/removals/storage/" class="fcard rv" style="--d:.1s">
+          <div class="fcard__m"><img src={img('luton-van.jpg')} alt="Pearl Removals Luton van outside a period townhouse" loading="lazy" /><span class="fcard__tag">Cricklewood NW2 Base · 7 Days</span></div>
+          <div class="fcard__b">
+            <small>London-wide logistics &amp; storage</small>
+            <h3>Low-Loader Lutons &amp; Secure Storage</h3>
+            <p>Clean, carpeted and strapped Luton box vans paired with 24/7 CCTV container storage in North West London. Flexible weekly and monthly options for chain delays or phased moves.</p>
+            <div class="ticks">{['Low-Loader Ramps', '24/7 CCTV Storage', 'Camden & Brent CPZ'].map((t) => <span><Fragment set:html={svg('check')} />{t}</span>)}</div>
+            <span class="more">Explore secure storage <i><Fragment set:html={svg('arrowUR')} /></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
-  <!-- 10. Reviews -->
+  <!-- ═════════ PRICING ═════════ -->
+  <section class="section g-pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="head--center rv">
+        <p class="eyebrow">Honest, Clear Rates</p>
+        <h2 id="pricing-title" class="h-section">Transparent Pricing <span class="gold-word">With No Hidden Fees</span></h2>
+        <p class="intro">Every quote from Pearl Removals is fully itemised in writing before moving day, backed by our fixed price guarantee.</p>
+      </div>
+      <div class="pricing__sub rv">
+        <p class="eyebrow">Simple pricing</p>
+        <h3>Transparent prices. No hidden fees.</h3>
+        <p>Typical rates for local London moves. Your exact fixed price is calculated with zero hidden extras.</p>
+      </div>
+      <div class="plans">
+        {plans.map((p, i) => (
+          <div class={`g-plan ${p.pop ? 'plan--pop' : ''} rv`} style={`--d:${i * 0.08}s`}>
+            {p.pop && <span class="g-plan__flag">Most popular</span>}
+            <h3>{p.name}</h3>
+            <p class="g-plan__desc">{p.desc}</p>
+            <div class="g-plan__price">{p.unit === 'from' && <span>from</span>}<b>{p.price}</b>{p.unit !== 'from' && <span>{p.unit}</span>}</div>
+            <ul>{p.features.map((f) => <li><Fragment set:html={svg('checkCircle')} />{f}</li>)}</ul>
+            <a href="#quote" class={`btn btn--block ${p.pop ? 'btn--sea' : 'btn--ghost'}`}>{p.cta} <Fragment set:html={svg('arrow')} /></a>
+          </div>
+        ))}
+      </div>
+      <p class="price__foot rv">Looking for detailed room breakdowns? <a href="/prices/">View our full Pricing Guide &amp; Rates</a> · <a href="/removals/long-distance-removals/">Long-distance UK moves &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- Competitor comparison (from the live homepage) -->
+  <section class="section section--compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="head--center rv" style="margin-bottom:2.5rem">
+        <p class="eyebrow">The Professional Standard</p>
+        <h2 id="compare-title" class="h-section">How Pearl Removals <span class="gold-word">Compares</span></h2>
+        <p class="intro">Why homeowners across North West London trust our dedicated removals crew over casual van drivers.</p>
+      </div>
+      <ComparisonTable />
+    </div>
+  </section>
+
+  <!-- ═════════ AREAS ═════════ -->
+  <section class="section g-areas" id="areas" aria-labelledby="areas-title">
+    <div class="wrap areas__grid">
+      <div class="areas__side">
+        <div class="rv">
+          <p class="eyebrow">Local Coverage • Cricklewood NW2 Base</p>
+          <h2 id="areas-title" class="h-section">Areas We Cover <span class="gold-word">Across North West London &amp; Beyond</span></h2>
+          <p class="intro">Operating from our central transport hub at Cricklewood NW2, Pearl Removals delivers white-glove house, flat, and commercial moves across Camden, Brent, Barnet, Westminster, and the wider capital. Daily handling of CPZ parking suspensions and building porter access.</p>
+          <p class="intro" style="margin-top:.75rem">Local knowledge of every CPZ, red route and mansion block across North West London — and door-to-door moves anywhere on the UK mainland.</p>
+          <form class="pc-check" id="postcodeForm">
+            <input type="text" class="f-input" placeholder="Enter your postcode, e.g. HA1 or NW3" aria-label="Your postcode" required />
+            <button class="btn btn--ink" type="submit">Check area</button>
+          </form>
+          <div class="pc-check__result" id="postcodeResult" aria-live="polite"></div>
+        </div>
+        <div class="hub rv" style="--d:.1s">
+          <div class="hub__map" aria-hidden="true">
+            <span class="hub__ring" style="width:90px;height:90px"></span>
+            <span class="hub__ring" style="width:170px;height:170px"></span>
+            <span class="hub__ring" style="width:260px;height:260px"></span>
+            <span class="hub__pin"></span><span class="hub__lbl">Cricklewood NW2 (Base)</span>
+          </div>
+          <b>Our depot: {siteConfig.tradingAddress.formatted}</b>
+          <p>Open {siteConfig.openingHours} · Rapid dispatch across all London postcodes</p>
+        </div>
+      </div>
+      <div class="regions">
+        {regions.map((r, i) => (
+          <div class="region rv" style={`--d:${i * 0.06}s`}>
+            <div class="region__h"><h3>{r.name}</h3><a href={`/areas/${r.slug}/`}>All {r.total} areas <Fragment set:html={svg('arrow')} /></a></div>
+            {r.pcs.length > 0 && <p class="region__pc">{r.pcs.join(' · ')}</p>}
+            <ul>{r.areas.map((a) => <li><a href={`/areas/${a.slug}/`}>{a.name}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="area-chips rv" aria-label="Popular areas">
+        {areaChips.map(([name, slug]) => <li><a href={`/areas/${slug}/`}><Fragment set:html={svg('pin')} />{name}</a></li>)}
+        <li><a class="area-chips__all" href="/areas/"><Fragment set:html={svg('arrow')} />View all 50+ areas</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Reviews -->
   <Testimonials reviews={verifiedReviews} />
 
-  <!-- 11. FAQ -->
-  <FAQ items={globalFaqs} />
+  <!-- ═════════ QUOTE (London quote form) ═════════ -->
+  <section class="section quote on-dark" id="quote" aria-labelledby="quote-title">
+    <svg class="quote__waves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160 C 320 80, 640 240, 960 150 S 1300 90, 1440 130 V400 H0Z" fill="#A8D5C5" /><path d="M0 200 C 330 120, 650 280, 970 190 S 1310 130, 1440 170" fill="none" stroke="#C4A574" stroke-width="3" /></svg>
+    <div class="glow" style="left:-10rem;top:2.5rem;width:480px;height:480px;background:rgba(168,213,197,.1)" aria-hidden="true"></div>
+    <div class="glow" style="right:-10rem;bottom:0;width:420px;height:420px;background:rgba(196,165,116,.1)" aria-hidden="true"></div>
+    <div class="wrap quote__grid">
+      <div class="quote__side">
+        <p class="eyebrow eyebrow--light rv">Fast No-Obligation Estimate</p>
+        <h2 id="quote-title" class="h-section rv" style="--d:.05s">Get Your <span class="gold-word">Free Moving Quote</span></h2>
+        <p class="intro rv" style="--d:.1s">Accurate, upfront fixed-price quotations tailored to your exact property volume and London location.</p>
+        <ol class="tracker">
+          {[['Your move', 'Type & postcodes'], ['Your home', 'Size & moving date'], ['Your quote', 'Fixed price by text']].map(([t, h], i) => (
+            <li class="rv" style={`--d:${0.1 + i * 0.06}s`}><span class="tracker__n">{i + 1}</span><span><b>{t}</b><small>{h}</small></span></li>
+          ))}
+        </ol>
+        <ul class="promises">
+          {siteConfig.trustPromises.slice(0, 3).map((p, i) => (
+            <li class="promise rv" style={`--d:${0.1 + i * 0.08}s`}>
+              <span class="promise__ic"><Fragment set:html={svg(['shield', 'pin', 'receipt'][i])} /></span>
+              <span><b>{p.title}</b><small>{p.description}</small></span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-  <!-- 12. Featured Blog Posts -->
+      <div class="qcard-wrap rv">
+        <div class="qcard__van" aria-hidden="true"><img src={img('luton-van-rear.jpg')} alt="" loading="lazy" /></div>
+        <div class="qcard">
+          <svg class="hcard__wave" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H600V10C470 22 330 2 200 12S40 18 0 8Z" fill="#0F2340" fill-opacity=".08"/><path d="M0 8C40 18 70 22 200 12S470 22 600 10" fill="none" stroke="#C4A574" stroke-width="1.5"/></svg>
+          <span class="hcard__mark" style="opacity:.12"><Fragment set:html={mark()} /></span>
+          <div style="position:relative">
+            <p class="hcard__kicker">Move well. Arrive happy.</p>
+            <h3>Plan your move</h3>
+            <p class="qcard__sub">Takes about 60 seconds — free and no obligation.</p>
+            <!-- Same fields & behaviour as the London QuoteFormSection: continues to /get-a-quote/ -->
+            <form action="/get-a-quote/" method="GET" id="page-quote-form">
+              <fieldset>
+                <legend class="f-label">Move type</legend>
+                <div class="g-chips">
+                  {[['house', 'House', 'home'], ['flat', 'Flat', 'building'], ['office', 'Office', 'briefcase']].map(([v, l, ic], i) => (
+                    <label class="g-chip"><input type="radio" name="move_type" value={v} checked={i === 0} /><span class="chip__ic"><Fragment set:html={svg(ic)} /></span>{l}</label>
+                  ))}
+                </div>
+              </fieldset>
+              <div class="f-grid f-2" style="margin-top:1rem">
+                <div><label class="f-label" for="q-from">Moving from</label><div class="f-wrap"><input id="q-from" class="f-input" name="from_postcode" value="NW2" placeholder="Postcode" required /><Fragment set:html={svg('pin')} /></div></div>
+                <div><label class="f-label" for="q-to">Moving to</label><div class="f-wrap"><input id="q-to" class="f-input" name="to_postcode" placeholder="Postcode" required /><Fragment set:html={svg('flag')} /></div></div>
+                <div><label class="f-label" for="q-size">Property size</label><div class="f-wrap"><select id="q-size" class="f-input" name="property_size"><option value="1bed">1 bedroom</option><option value="2bed" selected>2 bedrooms</option><option value="3bed">3 bedrooms</option><option value="4bed+">4+ bedrooms</option></select><Fragment set:html={svg('chevron')} /></div></div>
+                <div><label class="f-label" for="q-date">Moving date</label><div class="f-wrap"><input id="q-date" type="date" class="f-input" name="moving_date" /></div></div>
+              </div>
+              <div style="margin-top:1rem"><label class="f-label" for="q-phone">Phone number</label><div class="f-wrap"><input id="q-phone" type="tel" class="f-input" name="phone" placeholder="For your quote text" required /><Fragment set:html={svg('phone')} /></div></div>
+              <button type="submit" class="btn btn--ink btn--shine btn--block" style="margin-top:1.5rem">Get my fixed price quote <Fragment set:html={svg('arrow')} /></button>
+              <div class="qcard__foot"><span><Fragment set:html={svg('check')} />Free</span><span><Fragment set:html={svg('check')} />No obligation</span><span><Fragment set:html={svg('check')} />No spam</span></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ FAQ ═════════ -->
+  <section class="section g-faq" id="faqs" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div class="faq__side">
+        <div class="rv">
+          <p class="eyebrow">FAQs</p>
+          <h2 id="faq-title" class="h-section">Questions? <span class="gold-word">We've got answers.</span></h2>
+        </div>
+        <div class="ask rv" style="--d:.15s">
+          <span class="ask__ic"><Fragment set:html={svg('question')} /></span>
+          <p>Still unsure?</p>
+          <small>Speak to a real person — usually answered in under 30 seconds. Call the Cricklewood team on {phone} or message us on WhatsApp.</small>
+          <a href="#quote" class="btn btn--sea">Get a quote <Fragment set:html={svg('arrow')} /></a>
+          <a href="/faqs/" class="btn btn--ghost" style="margin-top:.6rem">View all moving FAQs</a>
+        </div>
+      </div>
+      <div class="qa">
+        {shownFaqs.map((f, i) => (
+          <details class="rv" style={`--d:${Math.min(i, 6) * 0.05}s`} open={i === 0}>
+            <summary><span class="qa__n">{String(i + 1).padStart(2, '0')}</span><span class="qa__q">{f.question}</span><span class="qa__t" aria-hidden="true"></span></summary>
+            <p class="qa__a">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured blog posts -->
   <FeaturedPosts posts={posts} />
 
-  <!-- 13. Homepage Interactive Quote Form Section -->
-  <QuoteFormSection />
-
-  <!-- 14. CTA band -->
-  <CTABand />
+  <!-- ═════════ FINAL CTA ═════════ -->
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="cta__bg" aria-hidden="true"><img src={img('luton-van-rear.jpg')} alt="" loading="lazy" data-parallax /></div>
+    <div class="wrap">
+      <div class="rv"><Fragment set:html={mark('cta__mark')} /></div>
+      <h2 id="cta-title" class="rv" style="--d:.05s">Ready to move? <em>Let's get you a price.</em></h2>
+      <p class="rv" style="--d:.1s">Free, fixed quotes in 60 seconds. No obligation and no hidden fees — just a smoother move day.</p>
+      <div class="cta__btns rv" style="--d:.2s">
+        <a href="#quote" class="btn btn--sea btn--shine">Get my free quote <Fragment set:html={svg('arrow')} /></a>
+        <a href={tel} class="btn btn--ghost-light"><Fragment set:html={svg('phone')} />{phone}</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,508 +1,137 @@
 ---
+/**
+ * Global header — Pearl design (navy / ivory / gold).
+ * Same navigation links as before: Services mega, Areas mega, About dropdown, Contact.
+ */
 import { siteConfig } from 'src/data/site';
-import Logo from './Logo.astro';
+import nav from 'src/data/navigation.json';
+import { svg, mark, svcIcon } from 'theme/utils/pearlUi';
+
+const path = Astro.url.pathname;
+const tel = `tel:${siteConfig.phoneE164}`;
+const servicesNav = (nav.header.find((n: any) => n.label === 'Services') as any)?.groups ?? [];
+
+const areas = [
+  ['Cricklewood', 'cricklewood', 'HQ Hub'], ['Hampstead', 'hampstead', 'NW3'], ['Belsize Park', 'belsize-park', 'NW3'],
+  ['West Hampstead', 'west-hampstead', 'NW6'], ['Kilburn', 'kilburn', 'NW6'], ['Hendon', 'hendon', 'NW4'],
+  ['Golders Green', 'golders-green', 'NW11'], ["St John's Wood", 'st-johns-wood', 'NW8'], ['Harrow', 'harrow', 'HA1'],
+  ['Wembley', 'wembley', 'HA9'], ['Barnet', 'barnet', 'EN5'], ['Ealing', 'ealing', 'W5'],
+];
+const about = [
+  ['About Pearl Removals', '/about-us/', 'users', 'Our Cricklewood NW2 team'],
+  ['Pricing Guide', '/prices/', 'pound', 'Transparent fixed rates'],
+  ['How It Works', '/how-it-works/', 'clipboard', 'Survey to settle-in'],
+  ['Customer Reviews', '/reviews/', 'star', '4.9★ from 380+ moves'],
+  ['FAQs', '/faqs/', 'question', 'Answers to common questions'],
+  ['Get a Free Quote', '/get-a-quote/', 'receipt', 'Fixed price in 60 seconds'],
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<!-- TOP BAR (Animated Announcement Slider) -->
-<div class="topbar" id="topbar">
-  <div class="container">
-    <div class="topbar__slider" id="topbarSlider" role="region" aria-label="Pearl Removals Announcements">
-      <button class="topbar__ctrl topbar__ctrl--prev" id="topbarPrev" aria-label="Previous announcement" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="g-logo" aria-label="Pearl Removals — Home">
+      <Fragment set:html={mark('g-logo__mark')} />
+      <span class="logo__rule" aria-hidden="true"></span>
+      <span class="logo__word" aria-hidden="true"><b>PEARL</b><small>REMOVALS</small></span>
+    </a>
 
-      <div class="topbar__track" id="topbarTrack">
-        <div class="topbar__slide is-active" data-index="0">
-          <span class="live-dot"></span>
-          <span>Booking now for this week — 3 slots left</span>
-        </div>
-        <div class="topbar__slide" data-index="1">
-          <svg class="topbar__icon"><use href="#i-shield"/></svg>
-          <span>Fully insured up to £50k GIT</span>
-        </div>
-        <div class="topbar__slide" data-index="2">
-          <svg class="topbar__icon"><use href="#i-clock"/></svg>
-          <span>Mon–Sun · 7am–9pm</span>
-        </div>
-        <div class="topbar__slide" data-index="3">
-          <a class="topbar__link" href="/reviews/">
-            <span class="stars">
-              <svg><use href="#i-star"/></svg>
-              <svg><use href="#i-star"/></svg>
-              <svg><use href="#i-star"/></svg>
-              <svg><use href="#i-star"/></svg>
-              <svg><use href="#i-star"/></svg>
-            </span>
-            <span>4.9 from 380+ reviews</span>
-          </a>
-        </div>
-        <div class="topbar__slide" data-index="4">
-          <a class="topbar__link" href={`mailto:${siteConfig.email}`}>
-            <svg class="topbar__icon"><use href="#i-mail"/></svg>
-            <span>{siteConfig.email}</span>
-          </a>
-        </div>
-      </div>
-
-      <button class="topbar__ctrl topbar__ctrl--next" id="topbarNext" aria-label="Next announcement" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- STICKY HEADER -->
-<header class="header" id="header">
-  <div class="container">
-    <Logo variant="header" size="md" />
-
-    <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        <!-- 1. Services Mega Menu -->
-        <li class="nav__item">
-          <button class="nav__link" aria-expanded="false" aria-haspopup="true">Services <svg><use href="#i-chevron"/></svg></button>
-          <div class="mega">
-            <a class="mega__link" href="/removals/house-removals/"><span class="icon-tile"><svg><use href="#i-home"/></svg></span><span><strong>House Removals</strong><span>Homes of every size, fully managed</span></span></a>
-            <a class="mega__link" href="/removals/flat-removals/"><span class="icon-tile"><svg><use href="#i-building"/></svg></span><span><strong>Flat Removals</strong><span>Stairs, lifts &amp; tight access</span></span></a>
-            <a class="mega__link" href="/removals/office-removals/"><span class="icon-tile"><svg><use href="#i-office"/></svg></span><span><strong>Office Moves</strong><span>Out-of-hours, zero downtime</span></span></a>
-            <a class="mega__link" href="/removals/packing-services/"><span class="icon-tile"><svg><use href="#i-box"/></svg></span><span><strong>Packing Service</strong><span>Materials &amp; careful packing</span></span></a>
-            <a class="mega__link" href="/removals/storage/"><span class="icon-tile"><svg><use href="#i-storage"/></svg></span><span><strong>Secure Storage</strong><span>Short or long term, CCTV</span></span></a>
-            <a class="mega__link" href="/removals/man-and-van/"><span class="icon-tile"><svg><use href="#i-truck"/></svg></span><span><strong>Man &amp; Van</strong><span>Small moves from £45/hr</span></span></a>
-            <div class="mega__promo">
-              <div><h4>All Removal Services</h4><p>Full house, flat, office relocations &amp; specialist piano transit across London.</p></div>
-              <a href="/removals/" class="btn btn--accent btn--sm">View all services <svg class="arrow"><use href="#i-arrow"/></svg></a>
+    <nav class="g-nav" aria-label="Main">
+      <ul>
+        <li>
+          <a href="/removals/" class="g-nav__link" aria-current={isActive('/removals/') ? 'page' : undefined}>Services <Fragment set:html={svg('chevron')} /></a>
+          <div class="g-mega">
+            <div class="mega__box">
+              <div class="mega__grid">
+                {servicesNav.map((g: any) => (
+                  <>
+                    <h4>{g.title}</h4>
+                    {g.items.map((s: any) => (
+                      <a class="mega__item" href={s.href}>
+                        <span class="mega__ic"><Fragment set:html={svg(svcIcon[s.href.split('/')[2]] ?? 'box')} /></span>
+                        <span><b>{s.label}</b><small>{s.desc}</small></span>
+                      </a>
+                    ))}
+                  </>
+                ))}
+              </div>
+              <div class="mega__foot"><span>Move well. Arrive happy.</span><a href="/removals/">All services →</a></div>
             </div>
           </div>
         </li>
-
-        <!-- 2. Areas Mega Menu -->
-        <li class="nav__item">
-          <button class="nav__link" aria-expanded="false" aria-haspopup="true">Areas We Cover <svg><use href="#i-chevron"/></svg></button>
-          <div class="mega mega--areas">
-            <a class="mega__link" href="/areas/cricklewood/">
-              <span class="icon-tile icon-tile--hub">
-                <svg><use href="#i-pin"/></svg>
-                <span class="hub-dot"></span>
-              </span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Cricklewood</strong><span class="area-tag area-tag--hub">HQ Hub</span></span>
-                <span>NW2 Base · Rapid Dispatch</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/hampstead/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Hampstead</strong><span class="area-tag">NW3</span></span>
-                <span>Village &amp; Heath</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/belsize-park/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Belsize Park</strong><span class="area-tag">NW3</span></span>
-                <span>Mansion Flats</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/west-hampstead/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>West Hampstead</strong><span class="area-tag">NW6</span></span>
-                <span>Local Movers</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/kilburn/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Kilburn</strong><span class="area-tag">NW6</span></span>
-                <span>CPZ Specialists</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/hendon/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Hendon</strong><span class="area-tag">NW4</span></span>
-                <span>NW4, NW9 · House Removals</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/golders-green/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Golders Green</strong><span class="area-tag">NW11</span></span>
-                <span>Family Moves</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/st-johns-wood/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>St John's Wood</strong><span class="area-tag">NW8</span></span>
-                <span>Premium Care</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/harrow/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Harrow</strong><span class="area-tag">HA1</span></span>
-                <span>HA1 – HA3 · Full Moves</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/wembley/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Wembley</strong><span class="area-tag">HA9</span></span>
-                <span>HA0, HA9 · Reliable Crew</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/barnet/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Barnet</strong><span class="area-tag">EN5</span></span>
-                <span>Suburb Relocations</span>
-              </span>
-            </a>
-            <a class="mega__link" href="/areas/ealing/">
-              <span class="icon-tile"><svg><use href="#i-pin"/></svg></span>
-              <span class="area-meta">
-                <span class="area-head"><strong>Ealing</strong><span class="area-tag">W5</span></span>
-                <span>W5, W13 · West London</span>
-              </span>
-            </a>
-            <a class="mega__all" href="/areas/">
-              <span>Explore all 50+ North West London &amp; Greater London coverage areas</span>
-              <svg class="arrow" width="16" height="16"><use href="#i-arrow"/></svg>
-            </a>
+        <li>
+          <a href="/areas/" class="g-nav__link" aria-current={isActive('/areas/') ? 'page' : undefined}>Areas We Cover <Fragment set:html={svg('chevron')} /></a>
+          <div class="g-mega">
+            <div class="mega__box">
+              <div class="mega__grid">
+                <h4>Popular areas</h4>
+                {areas.map(([name, slug, tag]) => (
+                  <a class="mega__item mega__item--area" href={`/areas/${slug}/`}>
+                    <span class={`mega__ic${tag === 'HQ Hub' ? ' mega__ic--hub' : ''}`}><Fragment set:html={svg('pin')} /></span>
+                    <span><b>{name}</b></span>
+                    <em class={`mega__tag${tag === 'HQ Hub' ? ' mega__tag--hub' : ''}`}>{tag}</em>
+                  </a>
+                ))}
+              </div>
+              <div class="mega__foot"><span>Based in Cricklewood NW2</span><a href="/areas/">Explore all 50+ areas →</a></div>
+            </div>
           </div>
         </li>
-
-        <!-- 3. About Us Dropdown with Pricing, How It Works, Reviews & FAQs -->
-        <li class="nav__item">
-          <button class="nav__link" aria-expanded="false" aria-haspopup="true">About Us <svg><use href="#i-chevron"/></svg></button>
-          <div class="mega mega--about">
-            <a class="mega__link" href="/about-us/"><span class="icon-tile"><svg><use href="#i-users"/></svg></span><span><strong>About Pearl Removals</strong><span>Our Cricklewood base &amp; family team</span></span></a>
-            <a class="mega__link" href="/prices/"><span class="icon-tile"><svg><use href="#i-pound"/></svg></span><span><strong>Pricing Guide</strong><span>Transparent fixed rates &amp; no hidden fees</span></span></a>
-            <a class="mega__link" href="/how-it-works/"><span class="icon-tile"><svg><use href="#i-clipboard"/></svg></span><span><strong>How It Works</strong><span>4-step stress-free moving day guide</span></span></a>
-            <a class="mega__link" href="/reviews/"><span class="icon-tile"><svg><use href="#i-star"/></svg></span><span><strong>Customer Reviews</strong><span>4.9★ rating from 380+ verified moves</span></span></a>
-            <a class="mega__link" href="/faqs/"><span class="icon-tile"><svg><use href="#i-chat"/></svg></span><span><strong>FAQs</strong><span>Permits, packing, completion delays</span></span></a>
-            <a class="mega__link" href="/get-a-quote/"><span class="icon-tile"><svg><use href="#i-clipboard"/></svg></span><span><strong>Get a Free Quote</strong><span>Multi-step tailored estimate &amp; survey</span></span></a>
-            <a class="mega__all" href="/contact-us/">
-              <span>Need help planning your move? Contact our team</span>
-              <svg class="arrow" width="16" height="16"><use href="#i-arrow"/></svg>
-            </a>
+        <li>
+          <a href="/about-us/" class="g-nav__link" aria-current={['/about-us/', '/prices/', '/how-it-works/', '/reviews/', '/faqs/'].some(isActive) ? 'page' : undefined}>About Us <Fragment set:html={svg('chevron')} /></a>
+          <div class="g-mega g-mega--right">
+            <div class="mega__box">
+              <div class="mega__grid">
+                {about.map(([label, href, ic, desc]) => (
+                  <a class="mega__item" href={href}>
+                    <span class="mega__ic"><Fragment set:html={svg(ic)} /></span>
+                    <span><b>{label}</b><small>{desc}</small></span>
+                  </a>
+                ))}
+              </div>
+              <div class="mega__foot"><span>Local, family-run movers</span><a href="/contact-us/">Contact us →</a></div>
+            </div>
           </div>
         </li>
-
-        <!-- 4. Contact Quick Link -->
-        <li><a class="nav__link" href="/contact-us/">Contact</a></li>
+        <li><a href="/contact-us/" class="g-nav__link" aria-current={isActive('/contact-us/') ? 'page' : undefined}>Contact</a></li>
       </ul>
     </nav>
 
-    <div class="header__actions">
-      <a class="header__phone" href={`tel:${siteConfig.phoneE164}`} aria-label={`Call Pearl Removals free on ${siteConfig.phone}`}>
-        <span class="header__phone-icon">
-          <svg><use href="#i-phone"/></svg>
-          <span class="phone-pulse-dot" aria-hidden="true"></span>
-        </span>
-        <div class="header__phone-text">
-          <span class="header__phone-label"><span class="live-dot-sm"></span> Call us free</span>
-          <span class="header__phone-number">{siteConfig.phone}</span>
-        </div>
-      </a>
-      <a href="/get-a-quote/" class="btn btn--accent btn--sm">Free quote <svg class="arrow"><use href="#i-arrow"/></svg></a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    <div class="hdr__actions">
+      <a href={tel} class="hdr__phone"><Fragment set:html={svg('phone')} />{siteConfig.phone}</a>
+      <a href="/get-a-quote/" class="btn btn--sage btn--shine hdr__cta">Get a free quote <Fragment set:html={svg('arrow')} /></a>
+      <button type="button" class="g-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><Fragment set:html={svg('menu')} /></button>
     </div>
   </div>
+  <span class="hdr__progress" aria-hidden="true"></span>
 </header>
 
-<!-- MOBILE DRAWER -->
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer__backdrop" data-close></div>
-  <div class="drawer__panel" role="dialog" aria-label="Menu">
-    <div class="drawer__top">
-      <Logo variant="drawer" size="sm" />
-      <button class="drawer__close" data-close aria-label="Close menu">
-        <svg><use href="#i-x"/></svg>
-      </button>
-    </div>
-
-    <!-- Quick Hub dispatch badge -->
-    <div class="drawer__badge-bar">
-      <div class="drawer__badge">
-        <span class="live-dot-sm"></span> Cricklewood Hub NW2 · 7am–9pm Daily
-      </div>
-    </div>
-
-    <nav class="drawer__nav">
-      <!-- 1. Services Accordion -->
-      <details class="drawer__group">
-        <summary class="drawer__summary">
-          <span class="drawer__label">
-            <span class="drawer__icon-box"><svg><use href="#i-truck"/></svg></span>
-            <span>Services</span>
-          </span>
-          <span class="drawer__summary-right">
-            <span class="drawer__count">8 Types</span>
-            <svg class="drawer__chevron"><use href="#i-chevron"/></svg>
-          </span>
-        </summary>
-        <div class="drawer__sub">
-          <a href="/removals/house-removals/" class="drawer__sub-link">
-            <span>House Removals</span>
-            <span class="drawer__sub-tag">Popular</span>
-          </a>
-          <a href="/removals/flat-removals/" class="drawer__sub-link">Flat Removals</a>
-          <a href="/removals/office-removals/" class="drawer__sub-link">Office Moves</a>
-          <a href="/removals/packing-services/" class="drawer__sub-link">Packing Service</a>
-          <a href="/removals/storage/" class="drawer__sub-link">Secure Storage</a>
-          <a href="/removals/man-and-van/" class="drawer__sub-link">Man &amp; Van</a>
-          <a href="/removals/piano-removals/" class="drawer__sub-link">Piano Removals</a>
-          <a href="/removals/fine-art-and-antiques-removals/" class="drawer__sub-link">Fine Art &amp; Antiques</a>
-          <a href="/removals/" class="drawer__sub-link drawer__sub-link--all">
-            <span>Explore all services</span>
-            <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </details>
-
-      <!-- 2. Areas Accordion -->
-      <details class="drawer__group">
-        <summary class="drawer__summary">
-          <span class="drawer__label">
-            <span class="drawer__icon-box"><svg><use href="#i-pin"/></svg></span>
-            <span>Areas We Cover</span>
-          </span>
-          <span class="drawer__summary-right">
-            <span class="drawer__count">50+ Areas</span>
-            <svg class="drawer__chevron"><use href="#i-chevron"/></svg>
-          </span>
-        </summary>
-        <div class="drawer__sub">
-          <div class="drawer__areas-grid">
-            <a href="/areas/cricklewood/" class="drawer__area-pill drawer__area-pill--hub">
-              <span>Cricklewood</span>
-              <span class="tag">NW2 HQ</span>
-            </a>
-            <a href="/areas/hampstead/" class="drawer__area-pill">
-              <span>Hampstead</span>
-              <span class="tag">NW3</span>
-            </a>
-            <a href="/areas/belsize-park/" class="drawer__area-pill">
-              <span>Belsize Park</span>
-              <span class="tag">NW3</span>
-            </a>
-            <a href="/areas/west-hampstead/" class="drawer__area-pill">
-              <span>West Hampstead</span>
-              <span class="tag">NW6</span>
-            </a>
-            <a href="/areas/kilburn/" class="drawer__area-pill">
-              <span>Kilburn</span>
-              <span class="tag">NW6</span>
-            </a>
-            <a href="/areas/hendon/" class="drawer__area-pill">
-              <span>Hendon</span>
-              <span class="tag">NW4</span>
-            </a>
-            <a href="/areas/golders-green/" class="drawer__area-pill">
-              <span>Golders Green</span>
-              <span class="tag">NW11</span>
-            </a>
-            <a href="/areas/st-johns-wood/" class="drawer__area-pill">
-              <span>St John's Wood</span>
-              <span class="tag">NW8</span>
-            </a>
-            <a href="/areas/harrow/" class="drawer__area-pill">
-              <span>Harrow</span>
-              <span class="tag">HA1</span>
-            </a>
-            <a href="/areas/wembley/" class="drawer__area-pill">
-              <span>Wembley</span>
-              <span class="tag">HA9</span>
-            </a>
-            <a href="/areas/barnet/" class="drawer__area-pill">
-              <span>Barnet</span>
-              <span class="tag">EN5</span>
-            </a>
-            <a href="/areas/ealing/" class="drawer__area-pill">
-              <span>Ealing</span>
-              <span class="tag">W5</span>
-            </a>
-          </div>
-          <a href="/areas/" class="drawer__sub-link drawer__sub-link--all">
-            <span>Explore all 50+ coverage areas</span>
-            <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </details>
-
-      <!-- 3. Company & Information Accordion -->
-      <details class="drawer__group">
-        <summary class="drawer__summary">
-          <span class="drawer__label">
-            <span class="drawer__icon-box"><svg><use href="#i-shield"/></svg></span>
-            <span>About &amp; Info</span>
-          </span>
-          <span class="drawer__summary-right">
-            <svg class="drawer__chevron"><use href="#i-chevron"/></svg>
-          </span>
-        </summary>
-        <div class="drawer__sub">
-          <a href="/about-us/" class="drawer__sub-link">About Pearl Removals</a>
-          <a href="/prices/" class="drawer__sub-link">Pricing Guide</a>
-          <a href="/how-it-works/" class="drawer__sub-link">How It Works</a>
-          <a href="/reviews/" class="drawer__sub-link">
-            <span>Customer Reviews</span>
-            <span class="drawer__sub-tag drawer__sub-tag--gold">4.9 ★</span>
-          </a>
-          <a href="/faqs/" class="drawer__sub-link">Frequently Asked Questions</a>
-        </div>
-      </details>
-
-      <!-- 4. Contact Us Direct Link -->
-      <a href="/contact-us/" class="drawer__link-direct">
-        <span class="drawer__label">
-          <span class="drawer__icon-box"><svg><use href="#i-phone"/></svg></span>
-          <span>Contact Us</span>
-        </span>
-        <svg class="arrow" width="16" height="16"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-
-    <!-- Bottom Actions -->
-    <div class="drawer__cta">
-      <a href="/get-a-quote/" class="btn btn--accent btn--block">
-        Get a Free Quote <svg class="arrow"><use href="#i-arrow"/></svg>
-      </a>
-      <a href={`tel:${siteConfig.phoneE164}`} class="btn btn--ghost btn--block drawer__call-btn">
-        <svg class="drawer__phone-icon"><use href="#i-phone"/></svg>
-        <span>Call {siteConfig.phone}</span>
-        <span class="drawer__call-live">7am–9pm</span>
-      </a>
-      <div class="drawer__trust-micro">
-        <span>⭐ 4.9/5 (380+ reviews)</span>
-        <span>•</span>
-        <span>£50k GIT Insured</span>
-      </div>
-    </div>
+<div class="g-drawer" id="drawer" aria-hidden="true">
+  <div class="g-drawer__top">
+    <a href="/" class="g-logo logo--light" aria-label="Pearl Removals — Home">
+      <Fragment set:html={mark('g-logo__mark')} /><span class="logo__rule"></span><span class="logo__word"><b>PEARL</b><small>REMOVALS</small></span>
+    </a>
+    <button type="button" class="g-drawer__close" id="drawerClose" aria-label="Close menu">×</button>
   </div>
+  <nav aria-label="Mobile">
+    <a href="/" data-close>Home</a>
+    <details class="g-drawer__group">
+      <summary>Services <Fragment set:html={svg('chevron')} /></summary>
+      {servicesNav.flatMap((g: any) => g.items).map((s: any) => <a class="sub" href={s.href} data-close>{s.label}</a>)}
+      <a class="sub sub--all" href="/removals/" data-close>All removal services →</a>
+    </details>
+    <details class="g-drawer__group">
+      <summary>Areas We Cover <Fragment set:html={svg('chevron')} /></summary>
+      {areas.map(([name, slug, tag]) => <a class="sub" href={`/areas/${slug}/`} data-close>{name} <em>{tag}</em></a>)}
+      <a class="sub sub--all" href="/areas/" data-close>Explore all 50+ areas →</a>
+    </details>
+    <details class="g-drawer__group">
+      <summary>About Us <Fragment set:html={svg('chevron')} /></summary>
+      {about.map(([label, href]) => <a class="sub" href={href} data-close>{label}</a>)}
+    </details>
+    <a href="/contact-us/" data-close>Contact</a>
+  </nav>
+  <a href="/get-a-quote/" class="btn btn--sea" data-close>Get a free quote <Fragment set:html={svg('arrow')} /></a>
+  <a href={tel} class="btn btn--ghost-light" style="margin-top: .75rem"><Fragment set:html={svg('phone')} />{siteConfig.phone}</a>
+  <p class="g-drawer__note">Mon–Sun · 7am–9pm · £50k GIT insured</p>
 </div>
-
-<!-- Topbar Announcement Slider Script -->
-<script is:inline>
-  (function () {
-    function initTopbarSlider() {
-      const track = document.getElementById('topbarTrack');
-      if (!track) return;
-      const slides = Array.from(track.querySelectorAll('.topbar__slide'));
-      if (slides.length <= 1) return;
-
-      let current = 0;
-      let timer = null;
-      const intervalMs = 3500; // rotate every 3.5s
-
-      function showSlide(nextIndex, direction = 1) {
-        if (nextIndex === current) return;
-        const prevSlide = slides[current];
-        const nextSlide = slides[nextIndex];
-
-        // Reset any other slides to ready position
-        slides.forEach((s, idx) => {
-          if (idx !== current && idx !== nextIndex) {
-            s.classList.remove('is-active', 'is-prev');
-            s.style.transform = direction > 0 ? 'translateY(100%)' : 'translateY(-100%)';
-            s.style.opacity = '0';
-          }
-        });
-
-        // Current slide slides out
-        prevSlide.classList.remove('is-active');
-        prevSlide.classList.add('is-prev');
-        prevSlide.style.transform = direction > 0 ? 'translateY(-100%)' : 'translateY(100%)';
-        prevSlide.style.opacity = '0';
-
-        // Next slide slides in
-        nextSlide.classList.remove('is-prev');
-        nextSlide.classList.add('is-active');
-        nextSlide.style.transform = 'translateY(0)';
-        nextSlide.style.opacity = '1';
-
-        current = nextIndex;
-      }
-
-      function next() {
-        const nextIdx = (current + 1) % slides.length;
-        showSlide(nextIdx, 1);
-      }
-
-      function prev() {
-        const prevIdx = (current - 1 + slides.length) % slides.length;
-        showSlide(prevIdx, -1);
-      }
-
-      function start() {
-        stop();
-        timer = setInterval(next, intervalMs);
-      }
-
-      function stop() {
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-        }
-      }
-
-      start();
-
-      // Controls
-      const prevBtn = document.getElementById('topbarPrev');
-      const nextBtn = document.getElementById('topbarNext');
-      if (prevBtn) {
-        prevBtn.onclick = (e) => {
-          e.preventDefault();
-          prev();
-          start();
-        };
-      }
-      if (nextBtn) {
-        nextBtn.onclick = (e) => {
-          e.preventDefault();
-          next();
-          start();
-        };
-      }
-
-      // Pause on hover
-      const slider = document.getElementById('topbarSlider');
-      if (slider) {
-        slider.onmouseenter = stop;
-        slider.onmouseleave = start;
-
-        // Mobile touch swipe support
-        let touchStartX = 0;
-        slider.addEventListener('touchstart', (e) => {
-          stop();
-          touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        slider.addEventListener('touchend', (e) => {
-          const touchEndX = e.changedTouches[0].screenX;
-          if (touchStartX - touchEndX > 35) {
-            next();
-          } else if (touchEndX - touchStartX > 35) {
-            prev();
-          }
-          start();
-        }, { passive: true });
-      }
-
-      // Pause when tab is hidden to save resources
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stop();
-        else start();
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initTopbarSlider);
-    } else {
-      initTopbarSlider();
-    }
-  })();
-</script>

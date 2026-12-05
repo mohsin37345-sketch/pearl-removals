@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./template.css";
+@import "./pearl.css";
+@import "./pearl-site.css";
 
 /* WCAG 2.2 AA Focus indicator */
 :focus-visible {

@@ -25,28 +25,28 @@ const defaultReviews: ReviewItem[] = [
   },
   {
     initials: "JM",
-    avatarBg: "#2f6bff",
+    avatarBg: "#5E9C88",
     name: "James M.",
     details: "Kilburn · 2-bed flat",
     quote: "Fixed price meant zero stress. Fourth-floor flat with no lift and they didn't complain once."
   },
   {
     initials: "AR",
-    avatarBg: "#18b26b",
+    avatarBg: "#5E9C88",
     name: "Aisha R.",
     details: "Wembley · Office move",
     quote: "Moved our whole office over a weekend. Monday morning, everything was set up and working."
   },
   {
     initials: "TP",
-    avatarBg: "#0b1a2e",
+    avatarBg: "#0F2340",
     name: "Tom P.",
     details: "Hendon · 1-bed flat",
     quote: "Booked on Thursday, moved on Saturday. Friendly, quick and great communication throughout."
   },
   {
     initials: "LN",
-    avatarBg: "#e4521a",
+    avatarBg: "#97794A",
     name: "Lucy N.",
     details: "Ealing · 4-bed house",
     quote: "The packing service was worth every penny. Everything labelled by room — unpacking was a breeze."
@@ -65,7 +65,7 @@ const displayReviews: ReviewItem[] = reviews && reviews.length > 0
   ? reviews.map((r, i) => ({
       big: i === 0,
       initials: r.author?.slice(0, 2).toUpperCase() || r.name?.slice(0, 2).toUpperCase() || "PR",
-      avatarBg: i % 4 === 1 ? "#2f6bff" : i % 4 === 2 ? "#18b26b" : i % 4 === 3 ? "#0b1a2e" : "#e4521a",
+      avatarBg: i % 4 === 1 ? "#5E9C88" : i % 4 === 2 ? "#5E9C88" : i % 4 === 3 ? "#0F2340" : "#97794A",
       name: r.author || r.name || "Customer",
       details: r.location ? `${r.location} · Verified Move` : "London · Verified Move",
       quote: r.reviewBody || r.quote || ""

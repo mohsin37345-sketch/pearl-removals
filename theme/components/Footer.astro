@@ -1,98 +1,98 @@
 ---
+/** Global footer — Pearl design. Same links and contact details as before. */
 import { siteConfig } from 'src/data/site';
-import Logo from './Logo.astro';
+import { svg, mark } from 'theme/utils/pearlUi';
+
+const services = [
+  ['House Removals', '/removals/house-removals/'], ['Flat Removals', '/removals/flat-removals/'],
+  ['Office Moves', '/removals/office-removals/'], ['Packing Service', '/removals/packing-services/'],
+  ['Secure Storage', '/removals/storage/'], ['Man & Van', '/removals/man-and-van/'],
+  ['Piano Removals', '/removals/piano-removals/'], ['All Services →', '/removals/'],
+];
+const areas = [
+  ['Cricklewood (Hub NW2)', 'cricklewood'], ['Hampstead (NW3)', 'hampstead'], ['Belsize Park (NW3)', 'belsize-park'],
+  ['West Hampstead (NW6)', 'west-hampstead'], ['Kilburn (NW6)', 'kilburn'], ['Hendon (NW4)', 'hendon'],
+  ['Golders Green (NW11)', 'golders-green'], ['Harrow (HA1)', 'harrow'], ['Wembley (HA9)', 'wembley'],
+];
+const company = [
+  ['About us', '/about-us/'], ['How it works', '/how-it-works/'], ['Pricing Guide', '/prices/'],
+  ['Customer Reviews', '/reviews/'], ['FAQs', '/faqs/'], ['Moving Checklist', '/blog/two-week-moving-checklist/'],
+  ['Contact Us', '/contact-us/'], ['Get a Quote', '/get-a-quote/'],
+];
+const legal = [
+  ['Privacy', '/privacy-policy/'], ['Terms', '/terms-and-conditions/'], ['Terms of Business', '/terms-of-business/'],
+  ['Complaints', '/complaints-procedure/'], ['Sitemap', '/sitemap/'],
+];
+const socials = [
+  ['Facebook', 'https://facebook.com', 'facebook'], ['Instagram', 'https://instagram.com', 'instagram'],
+  ['TikTok', 'https://tiktok.com', 'tiktok'], ['LinkedIn', 'https://linkedin.com', 'linkedin'],
+];
 ---
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <Logo variant="footer" size="md" />
-        <p class="footer__about">Premium house and flat removals based at our Cricklewood NW2 hub. Fully insured, transparent fixed rates, and careful white-glove moves across London and nationwide.</p>
-        <div class="footer__socials">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+<footer class="ftr">
+  <svg class="ftr__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="1440" height="80" fill="#0F2340" />
+    <path d="M0 30 C 320 0, 640 70, 960 32 S 1300 6, 1440 22 V80 H0Z" fill="#A8D5C5" fill-opacity=".9" />
+    <path d="M0 42 C 330 12, 650 82, 970 44 S 1310 18, 1440 34 V80 H0Z" fill="#0B1B33" />
+    <path d="M0 38 C 330 8, 650 78, 970 40 S 1310 14, 1440 30" fill="none" stroke="#C4A574" stroke-width="2" />
+  </svg>
+  <div class="wrap">
+    <div class="ftr__grid ftr__grid--5">
+      <div>
+        <a href="/" class="g-logo logo--light" aria-label="Pearl Removals — Home"><Fragment set:html={mark('g-logo__mark')} /><span class="logo__rule"></span><span class="logo__word"><b>PEARL</b><small>REMOVALS</small></span></a>
+        <p class="ftr__tag">Premium house and flat removals based at our Cricklewood NW2 hub. Fully insured, transparent fixed rates, and careful white-glove moves across London and nationwide.</p>
+        <ul class="ftr__social">
+          {socials.map(([label, href, ic]) => (
+            <li><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}><Fragment set:html={svg(ic)} /></a></li>
+          ))}
+        </ul>
+        <div class="ftr__badges">
+          <span><Fragment set:html={svg('shield')} />£50k GIT Insured</span>
+          <span><Fragment set:html={svg('users')} />DBS checked team</span>
         </div>
       </div>
-
-      <div>
-        <h5>Services</h5>
-        <ul class="footer__links">
-          <li><a href="/removals/house-removals/">House Removals</a></li>
-          <li><a href="/removals/flat-removals/">Flat Removals</a></li>
-          <li><a href="/removals/office-removals/">Office Moves</a></li>
-          <li><a href="/removals/packing-services/">Packing Service</a></li>
-          <li><a href="/removals/storage/">Secure Storage</a></li>
-          <li><a href="/removals/man-and-van/">Man &amp; Van</a></li>
-          <li><a href="/removals/piano-removals/">Piano Removals</a></li>
-          <li><a href="/removals/">All Services &rarr;</a></li>
+      <nav aria-label="Services">
+        <h2 class="eyebrow eyebrow--light">Services</h2>
+        <ul class="ftr__links">{services.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Coverage areas">
+        <h2 class="eyebrow eyebrow--light">Coverage Areas</h2>
+        <ul class="ftr__links">
+          {areas.map(([l, s]) => <li><a href={`/areas/${s}/`}>{l}</a></li>)}
+          <li><a href="/areas/">Explore All 50+ Areas →</a></li>
         </ul>
-      </div>
-
+      </nav>
+      <nav aria-label="Company">
+        <h2 class="eyebrow eyebrow--light">Company</h2>
+        <ul class="ftr__links">{company.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+      </nav>
       <div>
-        <h5>Coverage Areas</h5>
-        <ul class="footer__links">
-          <li><a href="/areas/cricklewood/">Cricklewood (Hub NW2)</a></li>
-          <li><a href="/areas/hampstead/">Hampstead (NW3)</a></li>
-          <li><a href="/areas/belsize-park/">Belsize Park (NW3)</a></li>
-          <li><a href="/areas/west-hampstead/">West Hampstead (NW6)</a></li>
-          <li><a href="/areas/kilburn/">Kilburn (NW6)</a></li>
-          <li><a href="/areas/hendon/">Hendon (NW4)</a></li>
-          <li><a href="/areas/golders-green/">Golders Green (NW11)</a></li>
-          <li><a href="/areas/harrow/">Harrow (HA1)</a></li>
-          <li><a href="/areas/wembley/">Wembley (HA9)</a></li>
-          <li><a href="/areas/">Explore All 50+ Areas &rarr;</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h5>Company</h5>
-        <ul class="footer__links">
-          <li><a href="/about-us/">About us</a></li>
-          <li><a href="/how-it-works/">How it works</a></li>
-          <li><a href="/prices/">Pricing Guide</a></li>
-          <li><a href="/reviews/">Customer Reviews</a></li>
-          <li><a href="/faqs/">FAQs</a></li>
-          <li><a href="/blog/two-week-moving-checklist/">Moving Checklist</a></li>
-          <li><a href="/contact-us/">Contact Us</a></li>
-          <li><a href="/get-a-quote/">Get a Quote</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__news">
-        <h5>Get in touch</h5>
-        <div class="footer__contact">
-          <a href={`tel:${siteConfig.phoneE164}`}><svg><use href="#i-phone"/></svg><span><strong>{siteConfig.phone}</strong>Mon–Sun, 7am–9pm</span></a>
-          <a href={`mailto:${siteConfig.email}`}><svg><use href="#i-mail"/></svg><span><strong>{siteConfig.email}</strong>Fast reply within 1 hour</span></a>
-          <div><svg><use href="#i-pin"/></svg><span><strong>Cricklewood, London NW2</strong>Serving all London &amp; UK-wide</span></div>
+        <h2 class="eyebrow eyebrow--light">Get in touch</h2>
+        <div class="ftr__contact">
+          <ul>
+            <li><Fragment set:html={svg('phone')} /><span><a href={`tel:${siteConfig.phoneE164}`}>{siteConfig.phone}</a><small>Mon–Sun, 7am–9pm</small></span></li>
+            <li><Fragment set:html={svg('mail')} /><span><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><small>Fast reply within 1 hour</small></span></li>
+            <li><Fragment set:html={svg('pin')} /><span>Cricklewood, London NW2<small>Serving all London &amp; UK-wide</small></span></li>
+          </ul>
+          <form class="ftr__news" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='Sent ✓';">
+            <input type="email" placeholder="Email for moving tips" aria-label="Email address" required />
+            <button class="btn btn--sea" type="submit">Join</button>
+          </form>
         </div>
-        <form class="newsletter" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='Sent ✓';">
-          <input type="email" placeholder="Email for moving tips" aria-label="Email address" required />
-          <button class="btn btn--accent" type="submit">Join</button>
-        </form>
-        <div class="footer__badges">
-          <span><svg><use href="#i-shield"/></svg>£50k GIT Insured</span>
-          <span><svg><use href="#i-users"/></svg>DBS checked team</span>
-        </div>
+      </div>
+    </div>
+    <div class="ftr__div" aria-hidden="true"><span></span><Fragment set:html={mark()} /><span></span></div>
+    <div class="ftr__legal">
+      <p>© <span id="year">{new Date().getFullYear()}</span> {siteConfig.legalName} (Base: Cricklewood NW2). All rights reserved.</p>
+      <div style="display:flex;align-items:center;gap:1.5rem">
+        <ul>{legal.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+        <a href="#main-content" class="ftr__top" aria-label="Back to top"><Fragment set:html={svg('arrowUp')} /></a>
       </div>
     </div>
   </div>
-
-  <div class="footer__wordmark" aria-hidden="true">PEARL</div>
-
-  <div class="footer__bottom">
-    <div class="container" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
-      <span>© <span id="year">2026</span> {siteConfig.legalName} (Base: Cricklewood NW2). All rights reserved.</span>
-      <div class="footer__legal">
-        <a href="/privacy-policy/">Privacy</a>
-        <a href="/terms-and-conditions/">Terms</a>
-        <a href="/terms-of-business/">Terms of Business</a>
-        <a href="/complaints-procedure/">Complaints</a>
-        <a href="/sitemap/">Sitemap</a>
-      </div>
-    </div>
+  <div class="ftr__sig">
+    <Fragment set:html={mark('ftr__crown')} />
+    <p class="wordmark" aria-hidden="true">PEARL REMOVALS</p>
+    <p class="ftr__sig-tag"><span></span>Move well. Arrive happy.<span></span></p>
   </div>
 </footer>

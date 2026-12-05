@@ -1,21 +1,21 @@
 
 :root {
-  --gold-grad: linear-gradient(135deg, #ff6a2b 0%, #ff8e53 100%);
-  --gold-1: #ff6a2b;
-  --gold-2: #e4521a;
-  --gold-3: #ff9864;
+  --gold-grad: linear-gradient(135deg, #C4A574 0%, #E2CFA8 100%);
+  --gold-1: #C4A574;
+  --gold-2: #97794A;
+  --gold-3: #E2CFA8;
   --gold-soft: #fff2eb;
-  --dark: #0b1a2e;
+  --dark: #0F2340;
   --mid-grey: #5a687d;
   --light-grey: #e2e8f0;
   --white: #ffffff;
   --glass-bg: rgba(255, 255, 255, 0.96);
-  --glass-border: rgba(11, 26, 46, 0.08);
+  --glass-border: rgba(15, 35, 64, 0.08);
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
-  --shadow-sm: 0 2px 8px rgba(11, 26, 46, 0.05);
-  --shadow-md: 0 12px 32px -4px rgba(11, 26, 46, 0.08);
+  --shadow-sm: 0 2px 8px rgba(15, 35, 64, 0.05);
+  --shadow-md: 0 12px 32px -4px rgba(15, 35, 64, 0.08);
   --font-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
@@ -1822,17 +1822,17 @@ body.flow-student .form-progress__connector--student {
 
 
 .gold-text {
-  background: linear-gradient(135deg, #ff6a2b 0%, #e4521a 100%);
+  background: linear-gradient(135deg, #C4A574 0%, #97794A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: 700;
 }
 .btn--gold {
-  background: linear-gradient(135deg, #ff6a2b 0%, #e4521a 100%) !important;
+  background: linear-gradient(135deg, #C4A574 0%, #97794A 100%) !important;
   color: #ffffff !important;
   font-weight: 700;
   border-radius: 999px;
-  box-shadow: 0 4px 16px rgba(255, 106, 43, 0.28);
+  box-shadow: 0 4px 16px rgba(196, 165, 116, 0.28);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   border: none;
   cursor: pointer;
@@ -1844,9 +1844,9 @@ body.flow-student .form-progress__connector--student {
   font-size: 1rem;
 }
 .btn--gold:hover {
-  background: linear-gradient(135deg, #e4521a 0%, #c93d08 100%) !important;
+  background: linear-gradient(135deg, #97794A 0%, #c93d08 100%) !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 106, 43, 0.38);
+  box-shadow: 0 8px 24px rgba(196, 165, 116, 0.38);
 }
 .btn--gold:active {
   transform: translateY(0);
@@ -1863,19 +1863,19 @@ body.flow-student .form-progress__connector--student {
   font-weight: 700;
   border: 2px solid var(--border, #e2e8f0);
   background: #ffffff;
-  color: var(--dark, #0b1a2e);
+  color: var(--dark, #0F2340);
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 .btn--outline:hover {
-  border-color: #ff6a2b;
-  color: #ff6a2b;
-  background: #fff8f5;
+  border-color: #C4A574;
+  color: #C4A574;
+  background: #FAF8F4;
 }
 .btn--secondary {
   background: #edf2f7;
-  color: var(--dark, #0b1a2e);
+  color: var(--dark, #0F2340);
   border: none;
   border-radius: 999px;
   padding: 0.85rem 1.5rem;
@@ -1926,9 +1926,9 @@ body.flow-student .form-progress__connector--student {
 
 .glass-card {
   background: var(--glass-bg, #ffffff);
-  border: 1px solid rgba(11, 26, 46, 0.08);
+  border: 1px solid rgba(15, 35, 64, 0.08);
   border-radius: 20px;
-  box-shadow: 0 12px 36px -6px rgba(11, 26, 46, 0.07);
+  box-shadow: 0 12px 36px -6px rgba(15, 35, 64, 0.07);
   box-sizing: border-box;
 }
 
@@ -2058,7 +2058,7 @@ body.flow-student .form-progress__connector--student {
   }
   .furniture-category.open {
     border-color: var(--gold-1) !important;
-    box-shadow: 0 3px 12px rgba(255, 106, 43, 0.12) !important;
+    box-shadow: 0 3px 12px rgba(196, 165, 116, 0.12) !important;
   }
   .furniture-cat-btn {
     width: 100% !important;
